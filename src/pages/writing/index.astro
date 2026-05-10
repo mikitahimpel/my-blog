@@ -1,0 +1,25 @@
+---
+import { getCollection } from "astro:content";
+import PostList from "../../components/PostList.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const posts = (await getCollection("writing"))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf());
+---
+
+<BaseLayout
+  title="Writing"
+  description="Essays and notes on software engineering, product craft, and web systems."
+>
+  <section class="page-intro" aria-labelledby="writing-title">
+    <p class="kicker">Writing</p>
+    <h1 id="writing-title">Notes from the workbench.</h1>
+    <p>
+      Short essays on building useful software: interfaces, systems, tools,
+      taste, and the tradeoffs that sit between them.
+    </p>
+  </section>
+
+  <PostList posts={posts} />
+</BaseLayout>

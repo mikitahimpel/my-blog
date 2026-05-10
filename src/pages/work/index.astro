@@ -1,0 +1,30 @@
+---
+import { selectedWork } from "../../data/site";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Work"
+  description="Selected areas of professional software engineering work."
+>
+  <section class="page-intro" aria-labelledby="work-title">
+    <p class="kicker">Work</p>
+    <h1 id="work-title">Useful software, shipped deliberately.</h1>
+    <p>
+      A compact view of the kinds of problems I enjoy: product surfaces,
+      engineering systems, and writing that makes decisions easier to carry.
+    </p>
+  </section>
+
+  <section class="work-grid" aria-label="Selected work">
+    {
+      selectedWork.map((item) => (
+        <article class="work-card">
+          <span class="meta">{item.meta}</span>
+          <h2>{item.title}</h2>
+          <p>{item.text}</p>
+        </article>
+      ))
+    }
+  </section>
+</BaseLayout>

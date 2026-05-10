@@ -24,7 +24,7 @@ const formatDate = new Intl.DateTimeFormat("en", {
   <article class="article">
     <header class="article-header">
       <p class="kicker">Writing</p>
-      <h1>{post.data.title}</h1>
+      <h1 transition:name="page-title">{post.data.title}</h1>
       <p class="article-description">{post.data.description}</p>
       <ul class="article-meta">
         <li>

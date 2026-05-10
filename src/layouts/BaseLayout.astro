@@ -1,6 +1,7 @@
 ---
 import SiteHeader from "../components/SiteHeader.astro";
 import { site } from "../data/site";
+import { ClientRouter } from "astro:transitions";
 import "../styles/global.css";
 
 interface Props {
@@ -27,11 +28,12 @@ const pageTitle = title ? `${title} | ${site.name}` : `${site.name} - ${site.rol
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <title>{pageTitle}</title>
+    <ClientRouter />
   </head>
   <body>
     <div class="site-shell">
       <SiteHeader />
-      <main id="content">
+      <main id="content" transition:name="main-content">
         <slot />
       </main>
       <footer class="footer">

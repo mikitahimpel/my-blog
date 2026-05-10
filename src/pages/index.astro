@@ -13,7 +13,7 @@ const posts = (await getCollection("writing"))
 <BaseLayout>
   <section class="hero" aria-labelledby="hero-title">
     <p class="kicker">{site.role} / {site.location}</p>
-    <h1 id="hero-title" class="hero-name">{site.name}</h1>
+    <h1 id="hero-title" class="hero-name" transition:name="page-title">{site.name}</h1>
     <p class="hero-copy">
       I build web products with crisp interfaces, calm systems, and the kind of
       engineering taste that makes software easier to trust.

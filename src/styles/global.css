@@ -425,6 +425,26 @@ main {
   gap: 18px;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(main-content),
+  ::view-transition-new(main-content) {
+    animation-duration: 240ms;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  ::view-transition-old(page-title),
+  ::view-transition-new(page-title) {
+    animation-duration: 320ms;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  ::view-transition-old(site-header),
+  ::view-transition-new(site-header) {
+    animation-duration: 180ms;
+    animation-timing-function: ease-out;
+  }
+}
+
 @media (min-width: 720px) {
   .hero-name {
     font-size: 7.4rem;

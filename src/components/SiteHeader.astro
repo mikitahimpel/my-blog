@@ -1,34 +1,91 @@
 ---
-import { site } from "../data/site";
-
 const nav = [
-  { href: "/", label: "Home" },
-  { href: "/work/", label: "Work" },
-  { href: "/now/", label: "Now" },
+  { href: "/", label: "index", match: "exact" as const },
+  { href: "/writing/", label: "writing", match: "prefix" as const },
+  { href: "/work/", label: "work", match: "prefix" as const },
 ];
 
 const pathname = Astro.url.pathname;
+const isActive = (item: (typeof nav)[number]) =>
+  item.match === "exact" ? pathname === item.href : pathname.startsWith(item.href);
 ---
 
-<header class="site-header" transition:name="site-header">
-  <a class="brand" href="/" aria-label={`${site.name} home`}>
-    <span class="brand-name">MH</span>
-  </a>
-
-  <nav class="site-nav" aria-label="Main navigation">
-    {
-      nav.map((item) => (
+<nav class="docnav" aria-label="Pages" transition:persist data-docnav>
+  <span class="docnav-prompt">~/</span>
+  {
+    nav.map((item, i) => (
+      <>
+        {i > 0 && <span class="docnav-sep">·</span>}
         <a
+          class:list={["docnav-link", { on: isActive(item) }]}
           href={item.href}
-          aria-current={
-            pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href))
-              ? "page"
-              : undefined
-          }
+          data-match={item.match}
+          data-href={item.href}
+          aria-current={isActive(item) ? "page" : undefined}
         >
           {item.label}
         </a>
-      ))
+      </>
+    ))
+  }
+  <span class="docnav-spacer" />
+  <button
+    type="button"
+    class="docnav-theme"
+    aria-label="Toggle theme"
+    data-theme-toggle
+  >
+    <span aria-hidden="true">☾</span>
+  </button>
+</nav>
+
+<script is:inline>
+  (function () {
+    function syncActive() {
+      var path = window.location.pathname;
+      document.querySelectorAll("[data-docnav] .docnav-link").forEach(function (a) {
+        var href = a.getAttribute("data-href") || "";
+        var match = a.getAttribute("data-match") || "prefix";
+        var active = match === "exact" ? path === href : path.indexOf(href) === 0;
+        a.classList.toggle("on", active);
+        if (active) {
+          a.setAttribute("aria-current", "page");
+        } else {
+          a.removeAttribute("aria-current");
+        }
+      });
     }
-  </nav>
-</header>
+
+    function syncTheme() {
+      var stored = localStorage.getItem("theme");
+      document.documentElement.classList.toggle("light", stored === "light");
+    }
+
+    function bindThemeToggle() {
+      var btn = document.querySelector("[data-theme-toggle]");
+      if (!btn || btn.dataset.bound) return;
+      btn.dataset.bound = "1";
+      var glyph = btn.querySelector("span");
+      function refresh() {
+        var isLight = document.documentElement.classList.contains("light");
+        if (glyph) glyph.textContent = isLight ? "☀" : "☾";
+      }
+      refresh();
+      btn.addEventListener("click", function () {
+        var isLight = document.documentElement.classList.toggle("light");
+        localStorage.setItem("theme", isLight ? "light" : "dark");
+        refresh();
+      });
+    }
+
+    syncTheme();
+    syncActive();
+    bindThemeToggle();
+
+    document.addEventListener("astro:after-swap", function () {
+      syncTheme();
+      syncActive();
+      bindThemeToggle();
+    });
+  })();
+</script>

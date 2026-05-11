@@ -1,53 +1,31 @@
 ---
-import { experience, projects } from "../../data/site";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ExperienceList from "../../components/ExperienceList.astro";
+import ProjectList from "../../components/ProjectList.astro";
+import { projects } from "../../data/site";
 ---
 
 <BaseLayout
   title="Work"
   description="Professional experience and side projects."
 >
-  <section class="page-intro" aria-labelledby="work-title">
-    <p class="kicker">Work</p>
-    <h1 id="work-title" transition:name="page-title">Experience &amp; projects</h1>
-    <p>
-      A summary of where I've worked and what I've built on the side.
+  <section class="hero" aria-labelledby="work-title">
+    <p class="kicker">work</p>
+    <h1 id="work-title">
+      <span class="hash">#</span> Experience &amp; <span class="last">projects</span>
+    </h1>
+    <p class="lede">
+      Where I've worked and what I've <span class="v">built</span> on the side.
     </p>
   </section>
 
-  <section class="section" aria-labelledby="projects-title">
-    <h2 id="projects-title" class="section-title">Projects</h2>
-    <ul class="project-list">
-      {
-        projects.map((project) => (
-          <li class="project-item">
-            <a href={project.href}>
-              <h3>{project.title}</h3>
-            </a>
-            <p>{project.text}</p>
-          </li>
-        ))
-      }
-    </ul>
+  <section class="block" aria-labelledby="projects-title">
+    <h2 id="projects-title" class="block-label">## projects.live</h2>
+    <ProjectList projects={projects} />
   </section>
 
-  <section class="section" aria-labelledby="experience-title">
-    <h2 id="experience-title" class="section-title">Experience</h2>
-    <ul class="experience-list">
-      {
-        experience.map((item) => (
-          <li class="experience-item">
-            <div class="experience-head">
-              <h3>{item.company}</h3>
-              <span class="experience-period">{item.period}</span>
-            </div>
-            <p class="experience-role">{item.role}</p>
-            <ul class="experience-points">
-              {item.points.map((point) => <li>{point}</li>)}
-            </ul>
-          </li>
-        ))
-      }
-    </ul>
+  <section class="block" aria-labelledby="experience-title">
+    <h2 id="experience-title" class="block-label">## experience.log</h2>
+    <ExperienceList />
   </section>
 </BaseLayout>

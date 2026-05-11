@@ -28,19 +28,24 @@ const pageTitle = title ? `${title} | ${site.name}` : `${site.name} - ${site.rol
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <title>{pageTitle}</title>
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          if (t === "light") document.documentElement.classList.add("light");
+        } catch (_) {}
+      })();
+    </script>
     <ClientRouter />
   </head>
   <body>
-    <div class="site-shell">
-      <SiteHeader />
-      <main id="content" transition:name="main-content">
-        <slot />
-      </main>
-      <footer class="footer">
-        <div class="footer-inner">
-          <span>&copy; {new Date().getFullYear()}</span>
+    <div class="shell">
+      <main class="editor" id="content">
+        <div class="doc">
+          <SiteHeader />
+          <slot />
         </div>
-      </footer>
+      </main>
     </div>
   </body>
 </html>

@@ -1,6 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="MH">
-  <rect width="256" height="256" rx="128" fill="#fffdf8"/>
-  <circle cx="128" cy="128" r="101" fill="none" stroke="#161512" stroke-width="12"/>
-  <path d="M70 174V82h18l39 50 39-50h18v92h-20v-58l-37 47h-2l-36-47v58H70Z" fill="#161512"/>
-  <path d="M88 190h80" stroke="#c7432f" stroke-width="12" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Mikita Himpel">
+  <rect width="256" height="256" rx="56" fill="#fffdf8"/>
+  <path d="M76 196 172 60" stroke="#161512" stroke-width="36" stroke-linecap="round"/>
+  <path d="M148 204 196 134" stroke="#c7432f" stroke-width="14" stroke-linecap="round"/>
 </svg>

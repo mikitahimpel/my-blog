@@ -18,7 +18,6 @@ const pageTitle = title ? `${title} | ${site.name}` : `${site.name} - ${site.rol
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
@@ -27,6 +26,20 @@ const pageTitle = title ? `${title} | ${site.name}` : `${site.name} - ${site.rol
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
+    <link
+      rel="preload"
+      href="/fonts/ibm-plex-mono-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/ibm-plex-mono-600.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <title>{pageTitle}</title>
     <script is:inline>
       (function () {
@@ -39,6 +52,7 @@ const pageTitle = title ? `${title} | ${site.name}` : `${site.name} - ${site.rol
     <ClientRouter />
   </head>
   <body>
+    <a class="skip-link" href="#content">Skip to content</a>
     <div class="shell">
       <main class="editor" id="content">
         <div class="doc">

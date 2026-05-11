@@ -35,7 +35,7 @@ const isActive = (item: (typeof nav)[number]) =>
     aria-label="Toggle theme"
     data-theme-toggle
   >
-    <span aria-hidden="true">☾</span>
+    <span aria-hidden="true">◐</span>
   </button>
 </nav>
 
@@ -68,7 +68,7 @@ const isActive = (item: (typeof nav)[number]) =>
       var glyph = btn.querySelector("span");
       function refresh() {
         var isLight = document.documentElement.classList.contains("light");
-        if (glyph) glyph.textContent = isLight ? "☀" : "☾";
+        if (glyph) glyph.textContent = isLight ? "◑" : "◐";
       }
       refresh();
       btn.addEventListener("click", function () {

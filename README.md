@@ -7,9 +7,9 @@ writing index, post template, work page, and now page.
 ## Commands
 
 ```sh
-npm run dev
-npm run build
-npm run preview
+pnpm dev
+pnpm build
+pnpm preview
 ```
 
 ## Edit The Site

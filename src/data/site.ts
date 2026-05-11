@@ -8,7 +8,7 @@ export const site = {
   email: "mikita.himpel@gmail.com",
   social: [
     { label: "GitHub", href: "https://github.com/mikitahimpel" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/mikitahimpel" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/mikita-himpel-950088147" },
     { label: "Email", href: "mailto:mikita.himpel@gmail.com" },
   ],
 };

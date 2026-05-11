@@ -3,7 +3,27 @@
    Monospaced everywhere, dark by default, syntax-highlight inks.
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&display=swap');
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-mono-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-mono-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-mono-600.woff2") format("woff2");
+}
 
 :root {
   color-scheme: dark light;
@@ -88,11 +108,39 @@ body {
   color: var(--text);
   font-family: var(--mono);
   -webkit-font-smoothing: antialiased;
+  transition: background-color var(--dur-base) var(--ease),
+    color var(--dur-base) var(--ease);
 }
 
 body {
   font-size: 14.5px;
-  line-height: 1.8;
+  line-height: 1.85;
+}
+
+:focus-visible {
+  outline: 2px solid var(--syn-verb);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  padding: 8px 12px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12.5px;
+  text-decoration: none;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-card);
+  transform: translateY(-200%);
+  transition: transform var(--dur-fast) var(--ease);
+  z-index: 100;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
 }
 
 ::selection {
@@ -215,7 +263,7 @@ img {
 /* ============ HERO ============ */
 
 .hero {
-  padding: 12px 0 28px;
+  padding: 12px 0 18px;
 }
 
 .hero .kicker {
@@ -245,7 +293,7 @@ img {
 }
 
 .hero p.lede {
-  margin: 0 0 18px;
+  margin: 0;
   color: var(--text-soft);
   font-size: 14.5px;
   line-height: 1.85;
@@ -261,8 +309,7 @@ img {
 /* ============ BLOCK ============ */
 
 .block {
-  padding: 28px 0 0;
-  margin-top: 28px;
+  padding: 18px 0 0;
   border-top: 1px solid var(--line);
 }
 
@@ -345,26 +392,33 @@ img {
   grid-template-columns: 1fr max-content;
   gap: 16px;
   align-items: baseline;
-  padding: 10px 14px;
-  margin: 0 -14px;
+  padding: 18px 0;
   border: 0;
-  border-radius: var(--r-card);
   cursor: pointer;
   text-align: left;
   background: transparent;
-  width: calc(100% + 28px);
   text-decoration: none;
   color: inherit;
-  transition: background var(--dur-fast) var(--ease);
-}
-
-.filerow:hover {
-  background: var(--bg-elev);
 }
 
 .filerow .name {
   color: var(--text);
   font-size: 14.5px;
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.filerow:hover .name,
+.filerow:focus-visible .name {
+  color: var(--syn-verb);
+}
+
+.filerow:focus-visible {
+  outline: none;
+}
+
+.filerow:focus-visible .name {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .filerow .desc {
@@ -381,6 +435,19 @@ img {
   white-space: nowrap;
 }
 
+.empty {
+  margin: 0;
+  padding: 18px 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-style: normal;
+}
+
+.empty::before {
+  content: "// ";
+  color: var(--syn-comment);
+}
+
 /* ============ PROJECTS ============ */
 
 .proj-list,
@@ -390,16 +457,15 @@ img {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 0;
 }
 
 .proj-item {
-  padding: 0 0 22px;
+  padding: 18px 0;
   border-bottom: 1px solid var(--line);
 }
 
 .proj-item:last-child {
-  padding-bottom: 0;
   border-bottom: 0;
 }
 
@@ -534,12 +600,12 @@ img {
 /* ============ EXPERIENCE ============ */
 
 .exp-item {
-  padding: 10px 0;
+  padding: 18px 0;
   border-bottom: 1px solid var(--line);
 }
 
 .exp-item:last-child {
-  border-bottom: none;
+  border-bottom: 0;
 }
 
 .exp-head {
@@ -789,6 +855,27 @@ img {
 
 /* ============ RESPONSIVE ============ */
 
+@media (min-width: 720px) {
+  :root {
+    --body-size: 16.5px;
+    --body-line: 1.75;
+  }
+
+  .article-header h1 {
+    font-size: 30px;
+  }
+
+  .article-description {
+    font-size: 15.5px;
+  }
+}
+
+@media (max-width: 720px) {
+  .proj-link {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 560px) {
   .doc {
     padding: 0 20px;
@@ -798,16 +885,8 @@ img {
     font-size: 26px;
   }
 
-  .proj-link {
-    grid-template-columns: 1fr;
-  }
-
   .filerow {
     grid-template-columns: 1fr;
     gap: 4px;
-  }
-
-  .filerow .when {
-    order: -1;
   }
 }

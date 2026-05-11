@@ -18,13 +18,20 @@ const posts = (await getCollection("writing"))
       <span class="hash">#</span> Notes from the <span class="last">workbench</span>
     </h1>
     <p class="lede">
-      Short <span class="j">essays</span> on <span class="v">building</span> useful software:
-      interfaces, systems, tools, taste, and the tradeoffs between them.
+      Short essays on building useful software:
+      <span class="n">interfaces</span>, <span class="n">systems</span>, <span class="n">tools</span>,
+      <span class="n">taste</span>, and the tradeoffs between them.
     </p>
   </section>
 
   <section class="block" aria-labelledby="index-articles-title">
     <h2 id="index-articles-title" class="block-label">## index.articles</h2>
-    <PostList posts={posts} />
+    {
+      posts.length > 0 ? (
+        <PostList posts={posts} />
+      ) : (
+        <p class="empty">No notes yet — drafts in progress.</p>
+      )
+    }
   </section>
 </BaseLayout>

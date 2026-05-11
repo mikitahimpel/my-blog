@@ -3,7 +3,6 @@ import { site } from "../data/site";
 
 const nav = [
   { href: "/", label: "Home" },
-  { href: "/writing/", label: "Writing" },
   { href: "/work/", label: "Work" },
   { href: "/now/", label: "Now" },
 ];
@@ -13,7 +12,7 @@ const pathname = Astro.url.pathname;
 
 <header class="site-header" transition:name="site-header">
   <a class="brand" href="/" aria-label={`${site.name} home`}>
-    <span class="brand-name">{site.handle}</span>
+    <span class="brand-name">MH</span>
   </a>
 
   <nav class="site-nav" aria-label="Main navigation">

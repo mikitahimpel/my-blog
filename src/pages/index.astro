@@ -1,57 +1,50 @@
 ---
-import { experience, projects, site, skills } from "../data/site";
+import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import ExperienceList from "../components/ExperienceList.astro";
+import PostList from "../components/PostList.astro";
+import ProjectList from "../components/ProjectList.astro";
+import { projects, site, skills } from "../data/site";
+
+const [first, last] = site.name.split(" ");
+const skillTags = skills.map((s) => s.toLowerCase().replace(/\s+/g, "-"));
+
+const recentPosts = (await getCollection("writing"))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
+  .slice(0, 2);
 ---
 
 <BaseLayout>
   <section class="hero" aria-labelledby="hero-title">
-    <p class="kicker">{site.role} / {site.location}</p>
-    <h1 id="hero-title" class="hero-name" transition:name="page-title">{site.name}</h1>
-    <p class="hero-copy">
-      Platform engineer working on frontend infrastructure, build systems,
-      and the tooling that helps teams ship.
+    <p class="kicker">{site.role} · {site.location}</p>
+    <h1 id="hero-title">
+      <span class="hash">#</span> <span>{first}</span> <span class="last">{last}</span>
+    </h1>
+    <p class="lede">
+      <span class="n">Platform</span> engineer working on <span class="j">frontend</span> infrastructure,
+      <span class="v">build systems</span>, and the <span class="j">tooling</span> that helps teams ship.
     </p>
-    <ul class="hero-meta" aria-label="Skills">
-      {skills.map((skill) => <li>{skill}</li>)}
+    <ul class="tagbar" aria-label="Skills">
+      {skillTags.map((s) => <li>{s}</li>)}
     </ul>
-    <ul class="social-row" aria-label="Social links">
-      {site.social.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
-    </ul>
-  </section>
-
-  <section class="section" aria-labelledby="projects-title">
-    <h2 id="projects-title" class="section-title">Projects</h2>
-    <ul class="project-list">
-      {
-        projects.map((project) => (
-          <li class="project-item">
-            <a href={project.href}>
-              <h3>{project.title}</h3>
-            </a>
-            <p>{project.text}</p>
-          </li>
-        ))
-      }
+    <ul class="social" aria-label="Social links">
+      {site.social.map((item) => <li><a href={item.href}>{item.label.toLowerCase()}</a></li>)}
     </ul>
   </section>
 
-  <section class="section" aria-labelledby="experience-title">
-    <h2 id="experience-title" class="section-title">Experience</h2>
-    <ul class="experience-list">
-      {
-        experience.map((item) => (
-          <li class="experience-item">
-            <div class="experience-head">
-              <h3>{item.company}</h3>
-              <span class="experience-period">{item.period}</span>
-            </div>
-            <p class="experience-role">{item.role}</p>
-            <ul class="experience-points">
-              {item.points.map((point) => <li>{point}</li>)}
-            </ul>
-          </li>
-        ))
-      }
-    </ul>
+  <section class="block" aria-labelledby="projects-title">
+    <h2 id="projects-title" class="block-label">## projects</h2>
+    <ProjectList projects={projects} />
+  </section>
+
+  <section class="block" aria-labelledby="recent-writing-title">
+    <h2 id="recent-writing-title" class="block-label">## recent writing</h2>
+    <PostList posts={recentPosts} />
+  </section>
+
+  <section class="block" aria-labelledby="experience-title">
+    <h2 id="experience-title" class="block-label">## experience</h2>
+    <ExperienceList />
   </section>
 </BaseLayout>

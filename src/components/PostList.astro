@@ -3,32 +3,26 @@ import type { CollectionEntry } from "astro:content";
 
 interface Props {
   posts: CollectionEntry<"writing">[];
-  headingLevel?: "h2" | "h3";
 }
 
-const { posts, headingLevel = "h2" } = Astro.props;
-const Heading = headingLevel;
-const formatDate = new Intl.DateTimeFormat("en", {
-  month: "short",
-  day: "numeric",
-  year: "numeric",
-});
+const { posts } = Astro.props;
+const isoDate = (d: Date) => d.toISOString().slice(0, 10);
 ---
 
-<ol class="writing-list">
+<ul class="filelist">
   {
     posts.map((post) => (
-      <li class="writing-item">
-        <div>
-          <Heading>
-            <a href={`/writing/${post.id}/`}>{post.data.title}</a>
-          </Heading>
-          <p>{post.data.description}</p>
-        </div>
-        <time class="writing-date" datetime={post.data.publishDate.toISOString()}>
-          {formatDate.format(post.data.publishDate)}
-        </time>
+      <li>
+        <a class="filerow" href={`/writing/${post.id}/`}>
+          <div>
+            <div class="name">{post.data.title}</div>
+            <div class="desc">{post.data.description}</div>
+          </div>
+          <time class="when" datetime={post.data.publishDate.toISOString()}>
+            {isoDate(post.data.publishDate)}
+          </time>
+        </a>
       </li>
     ))
   }
-</ol>
+</ul>

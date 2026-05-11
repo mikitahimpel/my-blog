@@ -13,14 +13,23 @@ export const site = {
   ],
 };
 
-export const projects = [
+export type Project = {
+  title: string;
+  host: string;
+  href: string;
+  text: string;
+};
+
+export const projects: Project[] = [
   {
     title: "Memoxia",
+    host: "memoxia.com",
     href: "https://memoxia.com/",
     text: "AI-powered language learning app: add vocabulary you actually encounter and practice it through adaptive spaced repetition across nine languages.",
   },
   {
     title: "How bundling works",
+    host: "mikitahimpel.github.io/how-bundling-works",
     href: "https://mikitahimpel.github.io/how-bundling-works/",
     text: "Interactive playground that visualizes how JavaScript bundlers operate — a Rollup-powered module graph editor demonstrating code splitting, dynamic imports, and tree shaking in real time.",
   },
@@ -64,12 +73,6 @@ export const experience = [
       "Worked on enterprise frontend systems using React, TypeScript, and LitElement.",
     ],
   },
-];
-
-export const nowItems = [
-  "Working on platform and frontend infrastructure at Capital.com.",
-  "Building Memoxia — an AI-powered spaced-repetition vocabulary app.",
-  "Writing about build systems, bundling, and how the web ships.",
 ];
 
 export const skills = [

@@ -1,0 +1,33 @@
+---
+import OgPreview from "./OgPreview.astro";
+import type { Project } from "../data/site";
+
+interface Props {
+  projects: Project[];
+}
+
+const { projects } = Astro.props;
+---
+
+<ul class="proj-list">
+  {
+    projects.map((project) => (
+      <li class="proj-item">
+        <a class="proj-link" href={project.href} target="_blank" rel="noreferrer">
+          <OgPreview
+            title={project.title}
+            host={project.host}
+            href={project.href}
+          />
+          <div class="proj-body">
+            <h3>
+              {project.title}
+              <span class="proj-host">↗ {project.host}</span>
+            </h3>
+            <p>{project.text}</p>
+          </div>
+        </a>
+      </li>
+    ))
+  }
+</ul>

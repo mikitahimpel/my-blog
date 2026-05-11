@@ -1,0 +1,20 @@
+---
+import { experience } from "../data/site";
+---
+
+<ul class="exp-list">
+  {
+    experience.map((item) => (
+      <li class="exp-item">
+        <div class="exp-head">
+          <h3>{item.company}</h3>
+          <span class="exp-period">{item.period}</span>
+        </div>
+        <p class="exp-role">{item.role}</p>
+        <ul class="exp-points">
+          {item.points.map((point) => <li>{point}</li>)}
+        </ul>
+      </li>
+    ))
+  }
+</ul>

@@ -1,13 +1,6 @@
 ---
-import { getCollection } from "astro:content";
-import PostList from "../components/PostList.astro";
-import { focusAreas, selectedWork, site } from "../data/site";
+import { experience, projects, site, skills } from "../data/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
-
-const posts = (await getCollection("writing"))
-  .filter((post) => !post.data.draft)
-  .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
-  .slice(0, 3);
 ---
 
 <BaseLayout>
@@ -15,64 +8,50 @@ const posts = (await getCollection("writing"))
     <p class="kicker">{site.role} / {site.location}</p>
     <h1 id="hero-title" class="hero-name" transition:name="page-title">{site.name}</h1>
     <p class="hero-copy">
-      I build web products with crisp interfaces, calm systems, and the kind of
-      engineering taste that makes software easier to trust.
+      Platform engineer working on frontend infrastructure, build systems,
+      and the tooling that helps teams ship.
     </p>
-    <ul class="hero-meta" aria-label="Professional profile">
-      <li>TypeScript</li>
-      <li>Frontend Systems</li>
-      <li>Product Engineering</li>
-      <li>Technical Writing</li>
+    <ul class="hero-meta" aria-label="Skills">
+      {skills.map((skill) => <li>{skill}</li>)}
+    </ul>
+    <ul class="social-row" aria-label="Social links">
+      {site.social.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
     </ul>
   </section>
 
-  <section class="section" aria-labelledby="about-title">
-    <h2 id="about-title" class="section-title">About</h2>
-    <div>
-      <p class="lead">
-        I like simple surfaces with serious foundations: readable code,
-        accessible UI, fast feedback loops, and clear decisions.
-      </p>
-      <ul class="social-row" aria-label="Social links">
-        {site.social.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
-      </ul>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="focus-title">
-    <h2 id="focus-title" class="section-title">Focus</h2>
-    <div class="focus-grid">
+  <section class="section" aria-labelledby="projects-title">
+    <h2 id="projects-title" class="section-title">Projects</h2>
+    <ul class="project-list">
       {
-        focusAreas.map((area) => (
-          <article class="focus-card">
-            <h3>{area.title}</h3>
-            <p>{area.text}</p>
-          </article>
+        projects.map((project) => (
+          <li class="project-item">
+            <a href={project.href}>
+              <h3>{project.title}</h3>
+            </a>
+            <p>{project.text}</p>
+          </li>
         ))
       }
-    </div>
+    </ul>
   </section>
 
-  <section class="section" aria-labelledby="writing-title">
-    <h2 id="writing-title" class="section-title">Writing</h2>
-    <div>
-      <PostList posts={posts} headingLevel="h3" />
-      <a class="inline-link" href="/writing/">Read all writing</a>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="work-title">
-    <h2 id="work-title" class="section-title">Work</h2>
-    <div class="work-grid">
+  <section class="section" aria-labelledby="experience-title">
+    <h2 id="experience-title" class="section-title">Experience</h2>
+    <ul class="experience-list">
       {
-        selectedWork.map((item) => (
-          <article class="work-card">
-            <span class="meta">{item.meta}</span>
-            <h3>{item.title}</h3>
-            <p>{item.text}</p>
-          </article>
+        experience.map((item) => (
+          <li class="experience-item">
+            <div class="experience-head">
+              <h3>{item.company}</h3>
+              <span class="experience-period">{item.period}</span>
+            </div>
+            <p class="experience-role">{item.role}</p>
+            <ul class="experience-points">
+              {item.points.map((point) => <li>{point}</li>)}
+            </ul>
+          </li>
         ))
       }
-    </div>
+    </ul>
   </section>
 </BaseLayout>

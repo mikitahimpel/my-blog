@@ -10,6 +10,7 @@ export const site = {
     { label: "GitHub", href: "https://github.com/mikitahimpel" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/mikita-himpel-950088147" },
     { label: "Email", href: "mailto:mikita.himpel@gmail.com" },
+    { label: "Resume", href: "/mikita-himpel-resume.pdf" },
   ],
 };
 
@@ -26,12 +27,6 @@ export const projects: Project[] = [
     host: "memoxia.com",
     href: "https://memoxia.com/",
     text: "AI-powered language learning app: add vocabulary you actually encounter and practice it through adaptive spaced repetition across nine languages.",
-  },
-  {
-    title: "How bundling works",
-    host: "mikitahimpel.github.io/how-bundling-works",
-    href: "https://mikitahimpel.github.io/how-bundling-works/",
-    text: "Interactive playground that visualizes how JavaScript bundlers operate — a Rollup-powered module graph editor demonstrating code splitting, dynamic imports, and tree shaking in real time.",
   },
 ];
 

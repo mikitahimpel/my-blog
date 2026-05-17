@@ -1,0 +1,25 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProjectList from "../../components/ProjectList.astro";
+import { projects } from "../../data/site";
+---
+
+<BaseLayout
+  title="Projects"
+  description="Side projects and tools I've built."
+>
+  <section class="hero" aria-labelledby="projects-title">
+    <p class="kicker">projects</p>
+    <h1 id="projects-title">
+      <span class="hash">#</span> <span class="last">Projects</span>
+    </h1>
+    <p class="lede">
+      Things I've <span class="n">built</span> on the side.
+    </p>
+  </section>
+
+  <section class="block" aria-labelledby="projects-list-title">
+    <h2 id="projects-list-title" class="block-label">## projects.live</h2>
+    <ProjectList projects={projects} />
+  </section>
+</BaseLayout>

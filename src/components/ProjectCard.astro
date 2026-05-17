@@ -1,0 +1,22 @@
+---
+import OgPreview from "./OgPreview.astro";
+
+interface Props {
+  title: string;
+  host: string;
+  href: string;
+  text?: string;
+}
+
+const { title, host, href, text } = Astro.props;
+---
+
+<div class="proj-card">
+  <a class="proj-link" href={href} target="_blank" rel="noreferrer">
+    <OgPreview title={title} host={host} href={href} />
+    <div class="proj-body">
+      <h3>{title}</h3>
+      {text && <p>{text}</p>}
+    </div>
+  </a>
+</div>

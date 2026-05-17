@@ -1,0 +1,24 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ExperienceList from "../../components/ExperienceList.astro";
+---
+
+<BaseLayout
+  title="Experience"
+  description="Professional experience across platform engineering and frontend infrastructure."
+>
+  <section class="hero" aria-labelledby="experience-page-title">
+    <p class="kicker">experience</p>
+    <h1 id="experience-page-title">
+      <span class="hash">#</span> <span class="last">Experience</span>
+    </h1>
+    <p class="lede">
+      Where I've <span class="n">worked</span> and what I've <span class="n">shipped</span>.
+    </p>
+  </section>
+
+  <section class="block" aria-labelledby="experience-title">
+    <h2 id="experience-title" class="block-label">## experience.log</h2>
+    <ExperienceList />
+  </section>
+</BaseLayout>

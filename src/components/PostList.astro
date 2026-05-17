@@ -6,23 +6,31 @@ interface Props {
 }
 
 const { posts } = Astro.props;
-const isoDate = (d: Date) => d.toISOString().slice(0, 10);
 ---
 
 <ul class="filelist">
   {
-    posts.map((post) => (
-      <li>
-        <a class="filerow" href={`/writing/${post.id}/`}>
-          <div>
-            <div class="name">{post.data.title}</div>
-            <div class="desc">{post.data.description}</div>
-          </div>
-          <time class="when" datetime={post.data.publishDate.toISOString()}>
-            {isoDate(post.data.publishDate)}
-          </time>
-        </a>
-      </li>
-    ))
+    posts.map((post) => {
+      const isExternal = Boolean(post.data.externalUrl);
+      const href = isExternal ? post.data.externalUrl! : `/writing/${post.id}/`;
+      const linkAttrs = isExternal
+        ? { target: "_blank", rel: "noreferrer" }
+        : {};
+      return (
+        <li>
+          <a class="filerow" href={href} {...linkAttrs}>
+            <div>
+              <div class="name">
+                {post.data.title}
+                {isExternal && post.data.externalHost && (
+                  <span class="filerow-host"> · {post.data.externalHost} ↗</span>
+                )}
+              </div>
+              <div class="desc">{post.data.description}</div>
+            </div>
+          </a>
+        </li>
+      );
+    })
   }
 </ul>

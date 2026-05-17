@@ -1,0 +1,38 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("writing");
+  return posts
+    .filter((post) => !post.data.externalUrl)
+    .map((post) => ({
+      params: { slug: post.id },
+      props: { post },
+    }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { featuredLink } = post.data;
+---
+
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <article class="article">
+    <header class="article-header">
+      <p class="kicker">writing</p>
+      <h1>{post.data.title}</h1>
+      <p class="article-description">{post.data.description}</p>
+      {post.data.tags.length > 0 && (
+        <p class="article-meta">{post.data.tags.join(" · ")}</p>
+      )}
+    </header>
+
+    {featuredLink && <ProjectCard {...featuredLink} />}
+
+    <div class="article-body">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

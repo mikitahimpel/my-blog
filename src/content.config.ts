@@ -10,6 +10,16 @@ const writing = defineCollection({
     updatedDate: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
+    externalUrl: z.string().url().optional(),
+    externalHost: z.string().optional(),
+    featuredLink: z
+      .object({
+        title: z.string(),
+        host: z.string(),
+        href: z.string().url(),
+        text: z.string().optional(),
+      })
+      .optional(),
   }),
 });
 

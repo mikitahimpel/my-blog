@@ -1,21 +1,12 @@
 ---
-import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import ExperienceList from "../components/ExperienceList.astro";
-import PostList from "../components/PostList.astro";
-import ProjectList from "../components/ProjectList.astro";
-import { projects, site, skills } from "../data/site";
+import { site, skills } from "../data/site";
 
 const [first, last] = site.name.split(" ");
 const skillTags = skills.map((s) => s.toLowerCase().replace(/\s+/g, "-"));
-
-const recentPosts = (await getCollection("writing"))
-  .filter((post) => !post.data.draft)
-  .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
-  .slice(0, 2);
 ---
 
-<BaseLayout>
+<BaseLayout bodyClass="page-home">
   <section class="hero" aria-labelledby="hero-title">
     <p class="kicker">{site.role} · {site.location}</p>
     <h1 id="hero-title">
@@ -33,22 +24,5 @@ const recentPosts = (await getCollection("writing"))
     <ul class="social" aria-label="Social links">
       {site.social.map((item) => <li><a href={item.href}>{item.label.toLowerCase()}</a></li>)}
     </ul>
-  </section>
-
-  <section class="block" aria-labelledby="projects-title">
-    <h2 id="projects-title" class="block-label">## projects</h2>
-    <ProjectList projects={projects} />
-  </section>
-
-  {/* Temporarily disabled
-  <section class="block" aria-labelledby="recent-writing-title">
-    <h2 id="recent-writing-title" class="block-label">## recent writing</h2>
-    <PostList posts={recentPosts} />
-  </section>
-  */}
-
-  <section class="block" aria-labelledby="experience-title">
-    <h2 id="experience-title" class="block-label">## experience</h2>
-    <ExperienceList />
   </section>
 </BaseLayout>

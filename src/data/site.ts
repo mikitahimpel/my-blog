@@ -57,19 +57,11 @@ export const experience = [
     ],
   },
   {
-    company: "One Learning Planet",
-    role: "Frontend Developer",
-    period: "2021",
-    points: [
-      "Built frontend features using React and TypeScript.",
-    ],
-  },
-  {
     company: "Neotix Finance",
     role: "Frontend Developer",
     period: "2021 — 2022",
     points: [
-      "Developed React-based web applications using Web3 technologies.",
+      "Developed React and TypeScript product features, including Web3 applications.",
     ],
   },
   {

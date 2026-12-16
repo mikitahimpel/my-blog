@@ -1,28 +1,51 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { site, skills } from "../data/site";
+import { site } from "../data/site";
 
 const [first, last] = site.name.split(" ");
-const skillTags = skills.map((s) => s.toLowerCase().replace(/\s+/g, "-"));
+const stroke = (paths: string) =>
+  `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+
+const icons: Record<string, string> = {
+  GitHub:
+    '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>',
+  LinkedIn: stroke(
+    '<rect x="2" y="2" width="12" height="12" rx="2.5"/><path d="M5.3 7v4M5.3 5.3v.1M7.8 11V7m0 1.8c0-.9.7-1.8 1.8-1.8s1.6.8 1.6 1.8V11"/>',
+  ),
+  Email: stroke('<rect x="2" y="3.5" width="12" height="9" rx="2"/><path d="m2.5 5 5.5 4 5.5-4"/>'),
+  Resume: stroke('<path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3M6 8.5h4M6 11h4"/>'),
+};
+
+const isExternalUrl = (href: string) => href.startsWith("http");
 ---
 
 <BaseLayout bodyClass="page-home">
   <section class="hero" aria-labelledby="hero-title">
     <p class="kicker">{site.role} · {site.location}</p>
     <h1 id="hero-title">
-      <span class="hash">#</span> <span>{first}</span> <span class="last">{last}</span>
+      <span>{first}</span> <span class="last">{last}</span>
     </h1>
     <p class="lede">
       Platform engineer working on <span class="n">frontend infrastructure</span>,
       <span class="n">build systems</span>, and the <span class="n">tooling</span> that helps teams ship.
-      Love <span class="n">effect-ts</span>. Convinced the <span class="n">strategy pattern</span> and
+      Love <span class="n">effect&#8209;ts</span>. Convinced the <span class="n">strategy pattern</span> and
       <span class="n">composition</span> will save the world.
     </p>
-    <ul class="tagbar" aria-label="Skills">
-      {skillTags.map((s) => <li>{s}</li>)}
-    </ul>
-    <ul class="social" aria-label="Social links">
-      {site.social.map((item) => <li><a href={item.href}>{item.label.toLowerCase()}</a></li>)}
+    <ul class="social" aria-label="Links">
+      {
+        site.social.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              target={isExternalUrl(item.href) ? "_blank" : undefined}
+              rel={isExternalUrl(item.href) ? "noreferrer" : undefined}
+            >
+              <Fragment set:html={icons[item.label]} />
+              <span>{item.label.toLowerCase()}</span>
+            </a>
+          </li>
+        ))
+      }
     </ul>
   </section>
 </BaseLayout>

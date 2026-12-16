@@ -6,6 +6,9 @@ interface Props {
 }
 
 const { posts } = Astro.props;
+
+const formatWhen = (date: Date) =>
+  date.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
 ---
 
 <ul class="filelist">
@@ -28,6 +31,7 @@ const { posts } = Astro.props;
               </div>
               <div class="desc">{post.data.description}</div>
             </div>
+            <span class="when">{formatWhen(post.data.publishDate)}</span>
           </a>
         </li>
       );

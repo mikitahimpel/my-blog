@@ -13,7 +13,6 @@ const posts = (await getCollection("writing"))
   description="Articles and notes on frontend infrastructure, build systems, and performance."
 >
   <section class="hero" aria-labelledby="writing-title">
-    <p class="kicker">writing</p>
     <h1 id="writing-title">
       <span class="hash">#</span> Notes &amp; <span class="last">articles</span>
     </h1>
@@ -23,8 +22,7 @@ const posts = (await getCollection("writing"))
     </p>
   </section>
 
-  <section class="block" aria-labelledby="posts-title">
-    <h2 id="posts-title" class="block-label">## posts</h2>
+  <section class="block block--flush" aria-labelledby="posts-title">
     <PostList posts={posts} />
   </section>
 </BaseLayout>

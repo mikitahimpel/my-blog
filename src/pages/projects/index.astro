@@ -9,7 +9,6 @@ import { projects } from "../../data/site";
   description="Side projects and tools I've built."
 >
   <section class="hero" aria-labelledby="projects-title">
-    <p class="kicker">projects</p>
     <h1 id="projects-title">
       <span class="hash">#</span> <span class="last">Projects</span>
     </h1>
@@ -18,8 +17,7 @@ import { projects } from "../../data/site";
     </p>
   </section>
 
-  <section class="block" aria-labelledby="projects-list-title">
-    <h2 id="projects-list-title" class="block-label">## projects.live</h2>
+  <section class="block block--flush" aria-labelledby="projects-list-title">
     <ProjectList projects={projects} />
   </section>
 </BaseLayout>

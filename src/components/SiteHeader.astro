@@ -30,13 +30,15 @@ const isActive = (item: (typeof nav)[number]) =>
     ))
   }
   <span class="docnav-spacer" />
-  <button
-    type="button"
-    class="docnav-theme"
-    aria-label="Toggle theme"
-    data-theme-toggle
-  >
-    <span aria-hidden="true">◐</span>
+  <button type="button" class="theme" role="switch" aria-label="Dark theme" data-theme-toggle>
+    <span class="theme-thumb" aria-hidden="true"></span>
+    <svg class="theme-icon theme-icon--sun" viewBox="0 0 16 16" aria-hidden="true">
+      <circle cx="8" cy="8" r="2.6"></circle>
+      <path d="M8 1.8v1.4M8 12.8v1.4M1.8 8h1.4M12.8 8h1.4M3.6 3.6l1 1M11.4 11.4l1 1M3.6 12.4l1-1M11.4 4.6l1-1"></path>
+    </svg>
+    <svg class="theme-icon theme-icon--moon" viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M13.2 9.6A5.4 5.4 0 0 1 6.4 2.8a5.4 5.4 0 1 0 6.8 6.8z"></path>
+    </svg>
   </button>
 </nav>
 
@@ -66,10 +68,9 @@ const isActive = (item: (typeof nav)[number]) =>
       var btn = document.querySelector("[data-theme-toggle]");
       if (!btn || btn.dataset.bound) return;
       btn.dataset.bound = "1";
-      var glyph = btn.querySelector("span");
       function refresh() {
         var isLight = document.documentElement.classList.contains("light");
-        if (glyph) glyph.textContent = isLight ? "◑" : "◐";
+        btn.setAttribute("aria-checked", isLight ? "false" : "true");
       }
       refresh();
       btn.addEventListener("click", function () {

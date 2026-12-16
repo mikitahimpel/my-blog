@@ -23,6 +23,24 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    title: "Warmbuild",
+    host: "warmbuild.dev",
+    href: "https://warmbuild.dev/",
+    text: "Shared compilation cache for Xcode. About half the work per local build and ~2× faster CI, so many agents can build one iOS app at once. Free for open source and during the beta.",
+  },
+  {
+    title: "Ourio",
+    host: "ourio.app",
+    href: "https://ourio.app/",
+    text: "Free iPhone app for couples: share a cozy room and a cat named Mochi, and send a pet, a drawing or a note that lands on your partner's Lock Screen.",
+  },
+  {
+    title: "SeeLater",
+    host: "seelater.link",
+    href: "https://seelater.link/",
+    text: "Collects the links you save and the tabs you leave open on iPhone, Zen, Firefox and Safari into one searchable place, with a short summary of each.",
+  },
+  {
     title: "Memoxia",
     host: "memoxia.com",
     href: "https://memoxia.com/",

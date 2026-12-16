@@ -51,18 +51,22 @@ export const projects: Project[] = [
 export const experience = [
   {
     company: "Capital.com",
-    role: "Senior Software Engineer",
+    role: "Senior Software Engineer · trading platform",
     period: "2022 — Present",
     points: [
-      "<strong>Webpack on our ~1M LOC Angular monorepo had become a daily bottleneck</strong> — 10-minute CI builds, no HMR, slow Storybook on top. I proposed and ran the migration to esbuild and Vite end-to-end: pilot, validation, rollout across apps. <strong>CI builds went from 10 to 4 minutes</strong>, Storybook from <strong>10 to 2.5</strong>, and HMR landed in dev workflow for the first time.",
-      "<strong>Sole technical owner of our new mobile web product</strong> — a no-install, in-browser alternative to the existing Cordova app. Built it end-to-end: CDN strategy, routing, SSO, deep links, CI/CD, tracking integration. Single point of contact for product and marketing. The new channel unlocked acquisition without the app-install friction of the native app.",
-      "<strong>Led the modernization of our tracking platform on two fronts.</strong> First: traffic optimization — proposed the work, made the case, drove implementation, <strong>cut tracking traffic by ~30%</strong>. Second: architecture for Consent Mode and ATT compliance, with an in-house Consent SDK unifying web and mobile flows. The compliance work unblocked marketing campaigns and App Store releases that were otherwise gated.",
-      "<strong>Redesigned our WebSocket-based client-server communication with a custom binary encrypted protocol on top.</strong> Resolved SSL pinning constraints in the mobile architecture and refactored the networking module top-to-bottom — request batching, error handling, retry strategy — significantly reducing network overhead.",
-      "<strong>Designed a lazy-loaded popup architecture and migrated ~50 modules</strong> to it, coordinating the rollout across teams. Result: <strong>1.5–2 MB cut from the main bundle</strong> and a noticeable improvement in first-load times.",
-      "<strong>Partnered with our frontend architect to design a Playwright-based E2E testing framework</strong> with custom coverage tooling on top. Led performance optimization across the testing layers — E2E runtime, unit-test speed, TypeScript build performance — improving CI stability and the day-to-day dev cycle.",
-      "<strong>Scaled the internal Storybook platform to 1000+ stories.</strong> At that size, memory and performance bottlenecks started biting — shipped custom plugins to address them and keep the design system usable as it grew.",
-      "<strong>Designed the cross-functional design-token process from scratch</strong> — what designers do in Figma, how changes flow into the repo, how engineering integrates them — and built the supporting Figma → GitLab → CI/CD pipeline with automated merge requests. This unblocked the full application redesign that followed.",
-      "<strong>Drove the team's AI adoption</strong>: 1:1 onboarding sessions, internal best-practice guides, skill configurations tuned to our codebase, and ongoing Q&A in team channels. The result is AI tooling that's actually used day-to-day, not just installed and forgotten.",
+      "Proposed and led the migration of a ~1M LOC Angular monorepo (~50 engineers) from Webpack to esbuild, and of Storybook to Vite, through rollout across apps: <strong>CI builds 10→4 min</strong>, <strong>Storybook 10→2.5 min</strong>, and HMR in local development for the first time.",
+      "Cut <strong>CI linting from 12 to 2 min</strong> and <strong>dev server memory from 12 to 6 GB</strong>; made <strong>Storybook tests 3.5× faster</strong> across 1000+ stories; sped up E2E, unit tests and Git hooks; improved Nx and shared configs.",
+      "Built <strong>CLI tools</strong>, a <strong>Chrome debugging extension</strong> and <strong>coding-agent skills</strong> that the team uses.",
+      "Own the frontend of the upcoming <strong>spot crypto product</strong> in the Capital.com app, including desktop web: home, portfolio, purchases, trading, charts, watchlists, news, transfers, statements, terms and admin.",
+      "<strong>Designed the architecture of all crypto modules</strong>, including licence handling and a <strong>transfers solution</strong> shared with the banking and trading-account teams.",
+      "Turn crypto designs into requirements, define what we need from the backend, agree on changes with other teams, and verify the product after the market data team's setup.",
+      "Launched the mobile web platform as its <strong>sole technical owner</strong>, from SSO and deep links to CI/CD: a no-install alternative to the Cordova app and a new acquisition channel.",
+      "Designed how <strong>desktop and mobile web apps are served from one URL</strong> through a new routing service, each with <strong>independent releases, rollout weights</strong> and rollback; did all the DevOps: CDN, builds, assets.",
+      "Designed a Playwright E2E framework with custom coverage tooling together with the frontend architect.",
+      "<strong>Designed the lazy-loading architecture for popups</strong> and led the migration of ~50 modules to it, coordinating the change across teams: <strong>1.5–2 MB cut from the main bundle</strong>.",
+      "<strong>Designed and built the client side of an encrypted binary protocol</strong> over WebSocket from the backend contract: transport abstractions, fallbacks, client-server time sync and batching; helped harden the backend side.",
+      "<strong>Designed an in-house consent SDK</strong> for the mobile app and the website (Consent Mode, ATT), which unblocked marketing campaigns and App Store releases.",
+      "Designed the Figma → GitLab CI design-token pipeline with automated MRs, which enabled a full app redesign.",
     ],
   },
   {
@@ -70,25 +74,21 @@ export const experience = [
     role: "Software Engineer",
     period: "2022",
     points: [
-      "<strong>Partnered with the CTO on prototype validation</strong> in a computer-vision startup; we discussed technical design and shared architectural decisions throughout.",
-      "Built a <strong>liveness detection library as a WebAssembly wrapper</strong> for web integration.",
+      "Shipped a <strong>WebAssembly liveness-detection library</strong> for the web at a computer-vision company.",
+      "Researched approaches to working with <strong>WebRTC</strong> and validated prototypes with the CTO.",
     ],
   },
   {
     company: "Neotix Finance",
     role: "Frontend Developer",
     period: "2021 — 2022",
-    points: [
-      "Developed React and TypeScript product features, including Web3 applications.",
-    ],
+    points: ["React and TypeScript, Web3 dApps."],
   },
   {
     company: "EPAM Systems",
     role: "Software Engineer",
-    period: "2019 — 2021",
-    points: [
-      "Worked on enterprise frontend systems using React, TypeScript, and LitElement.",
-    ],
+    period: "Aug 2019 — Jan 2021",
+    points: ["Enterprise frontend, React and TypeScript."],
   },
 ];
 

@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Mikita Himpel">
-  <rect width="256" height="256" rx="56" fill="#0c0c0d"/>
-  <path d="M76 196 172 60" stroke="#f2f2f3" stroke-width="36" stroke-linecap="round"/>
-  <path d="M148 204 196 134" stroke="#ff6363" stroke-width="14" stroke-linecap="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Mikita Himpel"><rect width="256" height="256" rx="48" fill="#0c0c0d"/><rect x="48" y="48" width="32" height="32" fill="#f2f2f3"/><rect x="176" y="48" width="32" height="32" fill="#f2f2f3"/><rect x="48" y="80" width="32" height="32" fill="#f2f2f3"/><rect x="80" y="80" width="32" height="32" fill="#f2f2f3"/><rect x="144" y="80" width="32" height="32" fill="#f2f2f3"/><rect x="176" y="80" width="32" height="32" fill="#f2f2f3"/><rect x="48" y="112" width="32" height="32" fill="#f2f2f3"/><rect x="112" y="112" width="32" height="32" fill="#ff6363"/><rect x="176" y="112" width="32" height="32" fill="#f2f2f3"/><rect x="48" y="144" width="32" height="32" fill="#f2f2f3"/><rect x="176" y="144" width="32" height="32" fill="#f2f2f3"/><rect x="48" y="176" width="32" height="32" fill="#f2f2f3"/><rect x="176" y="176" width="32" height="32" fill="#f2f2f3"/></svg>

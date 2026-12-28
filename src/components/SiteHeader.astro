@@ -88,6 +88,13 @@ const isActive = (item: (typeof nav)[number]) =>
     syncActive();
     bindThemeToggle();
 
+    // The persisted nav is moved into each new page, and moving an element restarts its CSS
+    // animations. Marking it first keeps the logo from drawing itself again on every page.
+    document.addEventListener("astro:before-swap", function () {
+      var nav = document.querySelector("[data-docnav]");
+      if (nav) nav.setAttribute("data-logo-drawn", "");
+    });
+
     document.addEventListener("astro:after-swap", function () {
       syncTheme();
       syncActive();

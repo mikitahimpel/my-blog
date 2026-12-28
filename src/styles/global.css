@@ -670,7 +670,8 @@ body.page-home .hero h1 .last {
   color: inherit;
 }
 
-.proj-body h3 {
+.proj-body h2,
+.proj-body .proj-title {
   margin: 0 0 6px;
   font-size: 14.5px;
   font-weight: 600;
@@ -1023,9 +1024,90 @@ body.page-home .hero h1 .last {
   color: var(--muted);
 }
 
+.article-dateline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 6px;
+  color: var(--text-soft);
+  font-size: 12.5px;
+}
+
+.article-dateline [aria-hidden] {
+  color: var(--faint);
+}
+
 .article-body {
   padding-top: 4px;
   border-top: 1px solid var(--line);
+}
+
+/* ============ ARTICLE END ============ */
+
+.article-end {
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.post-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.post-nav-link {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  color: var(--text);
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+
+.post-nav-link:hover {
+  color: var(--text);
+  background: var(--surface-hover);
+  border-color: var(--line-strong);
+}
+
+/* "next" keeps to the right column even when there is no previous post. */
+.post-nav-link--next {
+  grid-column: 2;
+  text-align: right;
+}
+
+.post-nav-dir {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.post-nav-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.all-writing {
+  display: inline-block;
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+@media (max-width: 560px) {
+  .post-nav {
+    grid-template-columns: 1fr;
+  }
+
+  .post-nav-link--next {
+    grid-column: auto;
+  }
 }
 
 .article-body > :first-child {

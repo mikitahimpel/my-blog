@@ -11,6 +11,7 @@ interface Props {
 }
 
 const { title, description = site.description, bodyClass } = Astro.props;
+const ogImage = new URL("/og-image.png", Astro.site ?? Astro.url).toString();
 const pageTitle = title ? `${title} | ${site.name}` : `${site.name} - ${site.role}`;
 ---
 
@@ -23,10 +24,13 @@ const pageTitle = title ? `${title} | ${site.name}` : `${site.name} - ${site.rol
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="/og-image.svg" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Pixel-grid M and the name Mikita Himpel" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link
       rel="preload"

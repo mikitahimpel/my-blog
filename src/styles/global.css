@@ -58,6 +58,7 @@
   --r-card: 12px;
 
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --dur-fast: 120ms;
   --dur-base: 200ms;
 }
@@ -190,11 +191,78 @@ img {
   font-size: 12.5px;
 }
 
-.docnav-prompt {
-  margin-right: 8px;
-  color: var(--accent);
-  font-weight: 600;
-  user-select: none;
+/* ============ LOGO ============ */
+
+.docnav-mark {
+  display: inline-flex;
+  /* The padding is a hit area; the negative margin keeps the M on the content edge. */
+  margin: 0 6px 0 -5px;
+  padding: 5px;
+  border-radius: var(--r-control);
+  color: var(--text);
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.docnav-mark:hover {
+  color: var(--text);
+}
+
+.docnav-mark:active {
+  transform: scale(0.94);
+}
+
+.logo-mark {
+  display: block;
+}
+
+.logo-cell {
+  fill: currentColor;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* The M draws itself left to right once, when the page first loads. The header persists
+   across client-side navigation, so this does not replay on every page. */
+.logo-cell {
+  animation: logo-cell-in 260ms var(--ease-out) both;
+  animation-delay: calc(var(--col) * 35ms);
+}
+
+@keyframes logo-cell-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+/* On hover the V of the M nods down by one pixel. */
+.logo-vertex {
+  transition: translate var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .docnav-mark:hover .logo-vertex {
+    translate: 0 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-cell {
+    animation: none;
+  }
+
+  .docnav-mark,
+  .logo-vertex {
+    transition: none;
+  }
+
+  .docnav-mark:active {
+    transform: none;
+  }
+
+  .docnav-mark:hover .logo-vertex {
+    translate: none;
+  }
 }
 
 .docnav-sep {
@@ -897,6 +965,11 @@ body.page-home .hero h1 .last {
 @media (max-width: 560px) {
   .doc {
     padding: 0 20px;
+  }
+
+  /* The logo links home, so the index link is dropped to fit the nav on a phone. */
+  .docnav-link[data-href="/"] {
+    display: none;
   }
 
   .hero h1 {

@@ -15,7 +15,7 @@ const { title, host, href, text } = Astro.props;
   <a class="proj-link" href={href} target="_blank" rel="noreferrer">
     <OgPreview title={title} host={host} href={href} />
     <div class="proj-body">
-      <h3>{title}</h3>
+      <p class="proj-title">{title}</p>
       {text && <p>{text}</p>}
     </div>
   </a>

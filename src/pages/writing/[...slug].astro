@@ -3,7 +3,13 @@ import { render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProjectCard from "../../components/ProjectCard.astro";
 import { site } from "../../data/site";
-import { getLocalPosts } from "../../lib/posts";
+import {
+  formatDate,
+  getLocalPosts,
+  getNeighbours,
+  postUrl,
+  readingMinutes,
+} from "../../lib/posts";
 
 export async function getStaticPaths() {
   const posts = await getLocalPosts();
@@ -16,6 +22,8 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 const { featuredLink, title, description, publishDate, updatedDate, tags } = post.data;
+const minutes = readingMinutes(post);
+const { previous, next } = await getNeighbours(post);
 
 const article = { publishedTime: publishDate, modifiedTime: updatedDate, tags };
 const jsonLd = {
@@ -45,6 +53,21 @@ const jsonLd = {
       <p class="kicker">writing</p>
       <h1>{title}</h1>
       <p class="article-description">{description}</p>
+      <p class="article-dateline">
+        <time datetime={publishDate.toISOString()}>{formatDate(publishDate)}</time>
+        <span aria-hidden="true">·</span>
+        <span>{minutes} min read</span>
+        {
+          updatedDate && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>
+                updated <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time>
+              </span>
+            </>
+          )
+        }
+      </p>
       {tags.length > 0 && (
         <p class="article-meta">{tags.join(" · ")}</p>
       )}
@@ -55,5 +78,27 @@ const jsonLd = {
     <div class="article-body">
       <Content />
     </div>
+
+    <footer class="article-end">
+      <nav class="post-nav" aria-label="More writing">
+        {
+          previous && (
+            <a class="post-nav-link post-nav-link--previous" href={postUrl(previous)} rel="prev">
+              <span class="post-nav-dir">← previous</span>
+              <span class="post-nav-title">{previous.data.title}</span>
+            </a>
+          )
+        }
+        {
+          next && (
+            <a class="post-nav-link post-nav-link--next" href={postUrl(next)} rel="next">
+              <span class="post-nav-dir">next →</span>
+              <span class="post-nav-title">{next.data.title}</span>
+            </a>
+          )
+        }
+      </nav>
+      <a class="all-writing" href="/writing/">all writing</a>
+    </footer>
   </article>
 </BaseLayout>

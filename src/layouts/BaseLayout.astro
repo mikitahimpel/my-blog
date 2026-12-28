@@ -73,11 +73,28 @@ const pageTitle = title ? `${title} | ${site.name}` : `${site.name} - ${site.rol
     <slot name="head" />
     <title>{pageTitle}</title>
     <script is:inline>
+      // Runs before first paint so the page never flashes the wrong theme. A choice made with
+      // the toggle is stored; without one the page follows the system setting.
       (function () {
-        try {
-          var t = localStorage.getItem("theme");
-          if (t === "light") document.documentElement.classList.add("light");
-        } catch (_) {}
+        var systemLight = window.matchMedia("(prefers-color-scheme: light)");
+
+        function storedTheme() {
+          try {
+            return localStorage.getItem("theme");
+          } catch (_) {
+            return null;
+          }
+        }
+
+        function applyTheme() {
+          var stored = storedTheme();
+          var isLight = stored ? stored === "light" : systemLight.matches;
+          document.documentElement.classList.toggle("light", isLight);
+        }
+
+        window.__applyTheme = applyTheme;
+        applyTheme();
+        systemLight.addEventListener("change", applyTheme);
       })();
     </script>
     <ClientRouter />

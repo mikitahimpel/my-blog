@@ -63,9 +63,9 @@ const isActive = (item: (typeof nav)[number]) =>
       });
     }
 
+    // BaseLayout's head script owns the rule (stored choice, else the system setting).
     function syncTheme() {
-      var stored = localStorage.getItem("theme");
-      document.documentElement.classList.toggle("light", stored === "light");
+      window.__applyTheme();
     }
 
     function bindThemeToggle() {
@@ -77,6 +77,8 @@ const isActive = (item: (typeof nav)[number]) =>
         btn.setAttribute("aria-checked", isLight ? "false" : "true");
       }
       refresh();
+      // The system setting can change while the page is open (auto dark mode at sunset).
+      window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", refresh);
       btn.addEventListener("click", function () {
         var isLight = document.documentElement.classList.toggle("light");
         localStorage.setItem("theme", isLight ? "light" : "dark");

@@ -1,0 +1,55 @@
+<!doctype html>
+<!-- Source of public/og-image.png. Render at 1200×630 with scripts/brand/build-og.sh. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face {
+    font-family: "IBM Plex Mono";
+    font-weight: 400;
+    src: url("../../public/fonts/ibm-plex-mono-400.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "IBM Plex Mono";
+    font-weight: 600;
+    src: url("../../public/fonts/ibm-plex-mono-600.woff2") format("woff2");
+  }
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative;
+    background-color: #0c0c0d;
+    /* Hairline grid on the same 80 px rhythm as the mark's cells. */
+    background-image:
+      linear-gradient(to right, #1a1a1c 1px, transparent 1px),
+      linear-gradient(to bottom, #1a1a1c 1px, transparent 1px);
+    background-size: 80px 80px;
+    background-position: 0 -10px;
+    color: #f2f2f3;
+    font-family: "IBM Plex Mono", monospace;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mark { position: absolute; left: 80px; top: 70px; color: #f2f2f3; }
+  .host { position: absolute; right: 80px; top: 76px; font-size: 26px; color: #86868c; }
+  .name { position: absolute; left: 76px; top: 362px; font-size: 84px; font-weight: 600;
+    letter-spacing: -0.01em; margin: 0; }
+  .name span { color: #86868c; }
+  .role { position: absolute; left: 80px; top: 486px; font-size: 30px; color: #b9b9bd; margin: 0; }
+</style>
+</head>
+<body>
+  <svg class="mark" width="160" height="160" viewBox="0 0 5 5" shape-rendering="crispEdges">
+    <g fill="currentColor">
+      <rect x="0" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/>
+      <rect x="0" y="1" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/>
+      <rect x="3" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/>
+      <rect x="0" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/>
+      <rect x="4" y="2" width="1" height="1"/>
+      <rect x="0" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/>
+      <rect x="0" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/>
+    </g>
+  </svg>
+  <div class="host">mikitahimpel.com</div>
+  <p class="name">Mikita <span>Himpel</span></p>
+  <p class="role">Senior Software Engineer · Warsaw</p>
+</body>
+</html>

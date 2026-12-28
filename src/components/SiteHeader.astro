@@ -1,4 +1,6 @@
 ---
+import LogoMark from "./LogoMark.astro";
+
 const nav = [
   { href: "/", label: "index", match: "exact" as const },
   { href: "/experience/", label: "experience", match: "prefix" as const },
@@ -12,7 +14,9 @@ const isActive = (item: (typeof nav)[number]) =>
 ---
 
 <nav class="docnav" aria-label="Pages" transition:persist data-docnav>
-  <span class="docnav-prompt">~/</span>
+  <a class="docnav-mark" href="/" aria-label="Mikita Himpel, home">
+    <LogoMark />
+  </a>
   {
     nav.map((item, i) => (
       <>

@@ -221,11 +221,15 @@ img {
   transform-origin: center;
 }
 
-/* The M draws itself left to right once, when the page first loads. The header persists
-   across client-side navigation, so this does not replay on every page. */
+/* The M draws itself left to right once, when the page first loads. SiteHeader sets
+   data-logo-drawn before each client-side swap so the moved nav does not replay it. */
 .logo-cell {
   animation: logo-cell-in 260ms var(--ease-out) both;
   animation-delay: calc(var(--col) * 35ms);
+}
+
+[data-logo-drawn] .logo-cell {
+  animation: none;
 }
 
 @keyframes logo-cell-in {

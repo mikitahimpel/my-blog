@@ -1,6 +1,12 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import PostList from "../components/PostList.astro";
 import { site } from "../data/site";
+import { getPublishedPosts } from "../lib/posts";
+
+/** How many recent posts the home page shows before "all writing". */
+const LATEST_COUNT = 3;
+const latest = (await getPublishedPosts()).slice(0, LATEST_COUNT);
 
 const [first, last] = site.name.split(" ");
 const stroke = (paths: string) =>
@@ -62,5 +68,11 @@ const jsonLd = {
         ))
       }
     </ul>
+  </section>
+
+  <section class="block home-latest" aria-labelledby="latest-title">
+    <h2 class="block-label" id="latest-title">latest writing</h2>
+    <PostList posts={latest} />
+    <a class="all-writing" href="/writing/">all writing →</a>
   </section>
 </BaseLayout>

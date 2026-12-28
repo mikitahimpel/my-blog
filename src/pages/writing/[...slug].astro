@@ -26,6 +26,8 @@ const minutes = readingMinutes(post);
 const { previous, next } = await getNeighbours(post);
 
 const article = { publishedTime: publishDate, modifiedTime: updatedDate, tags };
+// Rendered after the build by integrations/post-og.mjs.
+const image = { path: `/og/${post.id}.png`, alt: title };
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
@@ -39,7 +41,7 @@ const jsonLd = {
 };
 ---
 
-<BaseLayout {title} {description} {article} {jsonLd}>
+<BaseLayout {title} {description} {article} {jsonLd} {image}>
   <link
     slot="head"
     rel="preload"

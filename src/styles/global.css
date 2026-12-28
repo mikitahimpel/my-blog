@@ -1187,21 +1187,21 @@ body.page-home .hero h1 .last {
 /* ============ MOTION ============ */
 
 /* Page changes: the header stays put, the content below it fades and rises a few pixels.
-   The old page leaves faster than the new one arrives. */
+   Both run at once and finish within 160 ms, so a click never feels held back. */
 .page {
   view-transition-name: page;
 }
 
 ::view-transition-old(page) {
-  animation: page-out 120ms var(--ease-out) both;
+  animation: page-out 90ms var(--ease-out) both;
 }
 
 ::view-transition-new(page) {
-  animation: page-in 240ms var(--ease-out) 60ms both;
+  animation: page-in 160ms var(--ease-out) both;
 }
 
 ::view-transition-group(nav-pill) {
-  animation-duration: 260ms;
+  animation-duration: 180ms;
   animation-timing-function: var(--ease-in-out);
 }
 
@@ -1223,7 +1223,7 @@ body.page-home .hero h1 .last {
 @keyframes page-in {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(4px);
   }
 }
 

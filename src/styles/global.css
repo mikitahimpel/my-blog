@@ -100,6 +100,7 @@
 
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --dur-fast: 120ms;
   --dur-base: 200ms;
 }
@@ -332,12 +333,34 @@ img {
   background: var(--surface-hover);
 }
 
+.docnav-link {
+  position: relative;
+}
+
+.docnav-label {
+  position: relative;
+}
+
 .docnav-link.on,
 .docnav-link.on:hover {
   color: var(--text);
+  background: transparent;
+}
+
+/* The active pill is its own element so that a view transition can slide it from the old
+   link to the new one while the labels stay where they are. */
+.docnav-pill {
+  position: absolute;
+  inset: -1px;
+  border: 1px solid transparent;
+  border-radius: var(--r-control);
+}
+
+.docnav-link.on .docnav-pill {
   background: var(--surface);
   border-color: var(--line);
   box-shadow: inset 0 1px 0 var(--highlight);
+  view-transition-name: nav-pill;
 }
 
 .docnav-spacer {
@@ -1159,5 +1182,130 @@ body.page-home .hero h1 .last {
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============ MOTION ============ */
+
+/* Page changes: the header stays put, the content below it fades and rises a few pixels.
+   Both run at once and finish within 160 ms, so a click never feels held back. */
+.page {
+  view-transition-name: page;
+}
+
+::view-transition-old(page) {
+  animation: page-out 90ms var(--ease-out) both;
+}
+
+::view-transition-new(page) {
+  animation: page-in 160ms var(--ease-out) both;
+}
+
+::view-transition-group(nav-pill) {
+  animation-duration: 180ms;
+  animation-timing-function: var(--ease-in-out);
+}
+
+/* The nav gets its own layer above the pill, or the sliding pill would cover the labels. */
+.docnav {
+  view-transition-name: docnav;
+}
+
+::view-transition-group(docnav) {
+  z-index: 1;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+/* Theme switch: one crossfade of the whole page. */
+html[data-theme-switch] *,
+html[data-theme-switch] *::before,
+html[data-theme-switch] *::after {
+  transition: none !important;
+}
+
+html[data-theme-switch] .page,
+html[data-theme-switch] .docnav,
+html[data-theme-switch] .docnav-link.on .docnav-pill {
+  view-transition-name: none;
+}
+
+html[data-theme-switch]::view-transition-old(root),
+html[data-theme-switch]::view-transition-new(root) {
+  animation-duration: 200ms;
+  animation-timing-function: ease;
+}
+
+/* Reading progress on articles: a hairline that fills with the scroll position. */
+.read-progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .read-progress {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--muted);
+    transform-origin: 0 50%;
+    pointer-events: none;
+    z-index: 50;
+    animation: read-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@keyframes read-progress {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Project cards ease in as they scroll into view; text never does. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .proj-item {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Keep the crossfade, drop the movement. */
+  ::view-transition-new(page) {
+    animation-name: page-fade-in;
+  }
+
+  .docnav-link.on .docnav-pill {
+    view-transition-name: none;
+  }
+}
+
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
   }
 }

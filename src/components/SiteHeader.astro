@@ -28,7 +28,8 @@ const isActive = (item: (typeof nav)[number]) =>
           data-href={item.href}
           aria-current={isActive(item) ? "page" : undefined}
         >
-          {item.label}
+          <span class="docnav-pill" aria-hidden="true" />
+          <span class="docnav-label">{item.label}</span>
         </a>
       </>
     ))
@@ -79,10 +80,23 @@ const isActive = (item: (typeof nav)[number]) =>
       refresh();
       // The system setting can change while the page is open (auto dark mode at sunset).
       window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", refresh);
-      btn.addEventListener("click", function () {
+      function toggleTheme() {
         var isLight = document.documentElement.classList.toggle("light");
         localStorage.setItem("theme", isLight ? "light" : "dark");
         refresh();
+      }
+      btn.addEventListener("click", function () {
+        var root = document.documentElement;
+        if (!document.startViewTransition) {
+          toggleTheme();
+          return;
+        }
+        // One crossfade of the whole page instead of each surface fading at its own pace.
+        root.dataset.themeSwitch = "";
+        var transition = document.startViewTransition(toggleTheme);
+        transition.finished.finally(function () {
+          delete root.dataset.themeSwitch;
+        });
       });
     }
 

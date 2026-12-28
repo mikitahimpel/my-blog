@@ -57,6 +57,21 @@
   --r-control: 8px;
   --r-card: 12px;
 
+  /* Code colours for Shiki's css-variables theme: greys from the palette above and one sage
+     hue for strings and numbers. The accent stays for links and focus. */
+  --code-hue: #a9c49c;
+  --astro-code-background: var(--surface);
+  --astro-code-foreground: var(--text-soft);
+  --astro-code-token-keyword: var(--text);
+  --astro-code-token-function: var(--text);
+  --astro-code-token-constant: var(--code-hue);
+  --astro-code-token-string: var(--code-hue);
+  --astro-code-token-string-expression: var(--code-hue);
+  --astro-code-token-parameter: var(--text-soft);
+  --astro-code-token-punctuation: var(--muted);
+  --astro-code-token-comment: var(--muted);
+  --astro-code-token-link: var(--text);
+
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --dur-fast: 120ms;
@@ -79,6 +94,8 @@ html.light {
 
   --accent: #d6403f;
   --accent-ink: #ffffff;
+
+  --code-hue: #4a7240;
 }
 
 * {
@@ -858,14 +875,42 @@ body.page-home .hero h1 .last {
   word-break: break-word;
 }
 
-.md code,
-.article-body code {
+.md :not(pre) > code,
+.article-body :not(pre) > code {
   padding: 1px 6px;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 6px;
   color: var(--text);
   font-size: 0.9em;
+}
+
+.article-body pre {
+  position: relative;
+  margin: 1.4em 0 1.6em;
+  padding: 16px 18px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  font-size: 13.5px;
+  line-height: 1.65;
+  tab-size: 2;
+}
+
+.article-body pre code {
+  font-family: var(--mono);
+  font-size: inherit;
+}
+
+.article-body pre[data-language]:not([data-language="plaintext"])::before {
+  content: attr(data-language);
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  color: var(--faint);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  user-select: none;
 }
 
 .md em,

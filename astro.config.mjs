@@ -6,6 +6,10 @@ import cloudflare from '@astrojs/cloudflare';
 // https://astro.build/config
 export default defineConfig({
   site: "https://mikitahimpel.com",
+  markdown: {
+    // Code colours come from CSS variables in global.css, so they follow the site's theme.
+    shikiConfig: { theme: "css-variables" },
+  },
   adapter: cloudflare(),
   // The site has a handful of pages: fetch internal links as soon as they are visible.
   prefetch: { prefetchAll: true, defaultStrategy: "viewport" }

@@ -26,6 +26,29 @@
   src: url("/fonts/ibm-plex-mono-600.woff2") format("woff2");
 }
 
+/* Plex Sans is only for article prose; it loads on pages that use it. */
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-sans-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-sans-400-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-sans-600.woff2") format("woff2");
+}
+
 :root {
   color-scheme: dark light;
 
@@ -45,9 +68,12 @@
   --accent-ink: #0c0c0d;
 
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  --body-size: 15.5px;
-  --body-line: 1.8;
+  /* Article prose: proportional type on a measure of about 66 characters. */
+  --reading-size: 16.5px;
+  --reading-line: 1.65;
+  --measure: 40rem;
 
   --shell-max: 760px;
   --article-max: 760px;
@@ -852,8 +878,18 @@ body.page-home .hero h1 .last {
 .article-body ol {
   margin: 0 0 1em;
   color: var(--text-soft);
-  font-size: var(--body-size);
-  line-height: var(--body-line);
+  font-family: var(--sans);
+  font-size: var(--reading-size);
+  line-height: var(--reading-line);
+}
+
+/* Prose keeps the reading measure; code blocks and cards may use the full column. */
+.article-body > :is(p, ul, ol, blockquote, h1, h2, h3, h4) {
+  max-width: var(--measure);
+}
+
+.article-body li + li {
+  margin-top: 0.35em;
 }
 
 .md ul,
@@ -882,7 +918,8 @@ body.page-home .hero h1 .last {
   border: 1px solid var(--line);
   border-radius: 6px;
   color: var(--text);
-  font-size: 0.9em;
+  font-family: var(--mono);
+  font-size: 0.86em;
 }
 
 .article-body pre {
@@ -930,6 +967,13 @@ body.page-home .hero h1 .last {
   padding-left: 14px;
   border-left: 2px solid var(--accent);
   color: var(--text-soft);
+  font-family: var(--sans);
+  font-size: var(--reading-size);
+  line-height: var(--reading-line);
+}
+
+.article-body blockquote p {
+  margin: 0;
 }
 
 .md .more {
@@ -960,10 +1004,12 @@ body.page-home .hero h1 .last {
 }
 
 .article-description {
+  max-width: var(--measure);
   margin: 0 0 18px;
   color: var(--text-soft);
-  font-size: 14.5px;
-  line-height: 1.7;
+  font-family: var(--sans);
+  font-size: 17.5px;
+  line-height: 1.55;
 }
 
 .article-meta {
@@ -997,7 +1043,7 @@ body.page-home .hero h1 .last {
 
 @media (min-width: 720px) {
   :root {
-    --body-size: 16px;
+    --reading-size: 17px;
   }
 
   .article-header h1 {

@@ -70,6 +70,7 @@ const pageTitle = title ? `${title} | ${site.name}` : `${site.name} - ${site.rol
       type="font/woff2"
       crossorigin
     />
+    <slot name="head" />
     <title>{pageTitle}</title>
     <script is:inline>
       (function () {

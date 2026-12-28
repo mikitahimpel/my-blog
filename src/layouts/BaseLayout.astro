@@ -33,7 +33,7 @@ const pageTitle = title ? `${title} | ${site.name}` : `${site.name} - ${site.rol
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" transition:animate="none">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
@@ -117,7 +117,9 @@ const pageTitle = title ? `${title} | ${site.name}` : `${site.name} - ${site.rol
       <main class="editor" id="content">
         <div class="doc">
           <SiteHeader />
-          <slot />
+          <div class="page">
+            <slot />
+          </div>
         </div>
       </main>
     </div>

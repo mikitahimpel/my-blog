@@ -17,9 +17,24 @@ const icons: Record<string, string> = {
 };
 
 const isExternalUrl = (href: string) => href.startsWith("http");
+
+const siteUrl = Astro.site?.toString();
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", name: site.name, url: siteUrl },
+    {
+      "@type": "Person",
+      name: site.name,
+      jobTitle: site.role,
+      url: siteUrl,
+      sameAs: site.social.map((item) => item.href).filter(isExternalUrl),
+    },
+  ],
+};
 ---
 
-<BaseLayout bodyClass="page-home">
+<BaseLayout bodyClass="page-home" {jsonLd}>
   <section class="hero" aria-labelledby="hero-title">
     <p class="kicker">{site.role} · {site.location}</p>
     <h1 id="hero-title">

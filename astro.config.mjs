@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 
 import cloudflare from '@astrojs/cloudflare';
+import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
@@ -11,6 +12,7 @@ export default defineConfig({
     shikiConfig: { theme: "css-variables" },
   },
   adapter: cloudflare(),
+  integrations: [sitemap()],
   // The site has a handful of pages: fetch internal links as soon as they are visible.
   prefetch: { prefetchAll: true, defaultStrategy: "viewport" }
 });

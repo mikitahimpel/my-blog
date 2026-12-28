@@ -814,9 +814,10 @@ body.page-home .hero h1 .last {
   white-space: nowrap;
 }
 
+/* The accent marks only what can be clicked or focused; titles and rules stay neutral. */
 .exp-role {
   margin: 2px 0 12px;
-  color: var(--accent);
+  color: var(--text-soft);
   font-size: 12px;
 }
 
@@ -966,7 +967,7 @@ body.page-home .hero h1 .last {
 .article-body blockquote {
   margin: 1.6em 0;
   padding-left: 14px;
-  border-left: 2px solid var(--accent);
+  border-left: 2px solid var(--line-strong);
   color: var(--text-soft);
   font-family: var(--sans);
   font-size: var(--reading-size);

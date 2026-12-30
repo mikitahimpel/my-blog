@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+
 interface Props {
   title: string;
   host: string;
@@ -8,6 +10,11 @@ interface Props {
 const { title, host, href } = Astro.props;
 
 type CacheEntry = { value: string | null };
+// The preview is about 240px wide on desktop and up to the full column on a phone.
+const PREVIEW_WIDTHS = [480, 960];
+const PREVIEW_SIZES = "(max-width: 640px) 100vw, 240px";
+const FETCH_TIMEOUT_MS = 4000;
+
 const globalKey = "__ogImageCache__";
 const g = globalThis as unknown as Record<string, Map<string, CacheEntry>>;
 const cache = (g[globalKey] ??= new Map<string, CacheEntry>());
@@ -17,7 +24,7 @@ async function fetchOgImage(url: string): Promise<string | null> {
   if (cached) return cached.value;
   try {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 4000);
+    const timeout = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
     const res = await fetch(url, {
       headers: {
         "user-agent":
@@ -36,12 +43,29 @@ async function fetchOgImage(url: string): Promise<string | null> {
     const match =
       html.match(/<meta[^>]+(?:property|name)=["']og:image(?::secure_url|:url)?["'][^>]+content=["']([^"']+)["']/i) ??
       html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["']og:image(?::secure_url|:url)?["']/i);
-    const resolved = match ? new URL(match[1], url).toString() : null;
+    const declared = match ? new URL(match[1], url).toString() : null;
+    const resolved = declared && (await isImage(declared)) ? declared : null;
     cache.set(url, { value: resolved });
     return resolved;
   } catch {
     cache.set(url, { value: null });
     return null;
+  }
+}
+
+// A page can name a share image that no longer exists: show the fallback instead of a broken
+// picture, and keep the build going.
+async function isImage(url: string): Promise<boolean> {
+  try {
+    const res = await fetch(url, {
+      method: "HEAD",
+      redirect: "follow",
+      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+    });
+    const type = res.headers.get("content-type") ?? "";
+    return res.ok && type.startsWith("image/");
+  } catch {
+    return false;
   }
 }
 
@@ -59,7 +83,15 @@ const ogImage = await fetchOgImage(href);
     {
       ogImage ? (
         <div class="og-canvas og-canvas--image">
-          <img class="og-image" src={ogImage} alt={`${title} preview`} loading="lazy" />
+          <Image
+            class="og-image"
+            src={ogImage}
+            alt={`${title} preview`}
+            inferSize
+            widths={PREVIEW_WIDTHS}
+            sizes={PREVIEW_SIZES}
+            loading="lazy"
+          />
         </div>
       ) : (
         <div class="og-canvas og-canvas--fallback">
